@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Corrosion Monitoring System</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1. Premium Hero Section -->
+        <header class="hero-section">
+            <h1 class="glow-text">AI-Based Corrosion Monitoring System</h1>
+            <p class="subtitle">Real-Time Smart Metal Protection Dashboard</p>
+            <div class="system-ping">
+                <span class="ping-dot"></span> System Live & Connected
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: Main Status & Metrics -->
+            <div class="col-left">
+                
+                <!-- 2. Modern Live Status Card -->
+                <!-- DO NOT CHANGE IDs -->
+                <div class="dashboard-card status-card glass-panel" id="status-card" data-status="safe">
+                    <div class="status-header">Current Status</div>
+                    <div class="status-icon" id="status-icon">🟢</div>
+                    <h2 class="status-message" id="status-message">Safe Condition</h2>
+                    <p class="status-description" id="status-desc">No signs of corrosion detected.</p>
+                </div>
+
+                <!-- 3. Professional Metric Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-item glass-panel">
+                        <div class="metric-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="metric-info">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity-value">--%</span>
+                        </div>
+                    </div>
+                    <div class="metric-item glass-panel">
+                        <div class="metric-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="metric-info">
+                            <span class="label">AI Confidence</span>
+                            <!-- DO NOT CHANGE ID -->
+                            <span class="value" id="ai-confidence">98%</span>
+                        </div>
+                    </div>
+                    <div class="metric-item glass-panel">
+                        <div class="metric-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="metric-info">
+                            <span class="label">Device</span>
+                            <span class="value success-text">ESP32 Connected</span>
+                        </div>
+                    </div>
+                    <div class="metric-item glass-panel">
+                        <div class="metric-icon"><i class="fa-regular fa-clock"></i></div>
+                        <div class="metric-info">
+                            <span class="label">Last Updated</span>
+                            <!-- DO NOT CHANGE ID -->
+                            <span class="value" id="last-updated">--</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Visualization & Alerts -->
+            <div class="col-right">
+                
+                <!-- 4. Circular Gauge Meter & 5. Live Trend Graph -->
+                <div class="visuals-row">
+                    
+                    <div class="gauge-container glass-panel">
+                        <h3>Humidity Level</h3>
+                        <div class="circular-gauge">
+                            <svg viewBox="0 0 100 100">
+                                <path class="gauge-bg" d="M20,80 A40,40 0 1,1 80,80" fill="none" />
+                                <path class="gauge-fill" id="gauge-fill" d="M20,80 A40,40 0 1,1 80,80" fill="none" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+                            </svg>
+                            <div class="gauge-text" id="gauge-text">--%</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container glass-panel">
+                        <h3>Live Humidity Trend</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="humidityChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 6. Alert Notification Panel -->
+                <div class="alerts-panel glass-panel">
+                    <div class="alerts-header">
+                        <h3><i class="fa-solid fa-bell"></i> System Alerts</h3>
+                        <span class="live-badge">Live</span>
+                    </div>
+                    <ul class="alerts-list" id="alerts-list">
+                        <!-- Alerts dynamically populated here -->
+                    </ul>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 7. About Technology Section -->
+        <section class="tech-section">
+            <h2 class="section-title">System Architecture</h2>
+            <div class="tech-grid">
+                <div class="tech-card glass-panel">
+                    <i class="fa-brands fa-microchip"></i>
+                    <h4>ESP32</h4>
+                    <p>IoT Edge Processing</p>
+                </div>
+                <div class="tech-card glass-panel">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <h4>DHT11</h4>
+                    <p>Environment Sensing</p>
+                </div>
+                <div class="tech-card glass-panel">
+                    <i class="fa-solid fa-database"></i>
+                    <h4>Firebase</h4>
+                    <p>Realtime Database</p>
+                </div>
+                <div class="tech-card glass-panel">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h4>AI Prediction</h4>
+                    <p>Machine Learning Logic</p>
+                </div>
+                <div class="tech-card glass-panel">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <h4>LED Alerts</h4>
+                    <p>Visual On-site Warning</p>
+                </div>
+                <div class="tech-card glass-panel">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <h4>Buzzer Alerts</h4>
+                    <p>Audio Notification</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Footer -->
+        <footer>
+            <div class="footer-content glass-panel">
+                <p>Developed by <strong>Rahul</strong></p>
+                <p class="footer-sub">Final Year Project 2026</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

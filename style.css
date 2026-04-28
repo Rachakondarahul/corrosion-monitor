@@ -1,0 +1,474 @@
+/* style.css */
+
+:root {
+    /* Color Palette */
+    --bg-dark: #070b19; /* Dark Navy Background */
+    --bg-card: rgba(15, 23, 42, 0.6); /* Glassmorphism Panel */
+    --border-color: rgba(56, 189, 248, 0.15);
+    
+    --primary-blue: #38bdf8;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Status Colors */
+    --status-safe: #10b981;
+    --status-warning: #f59e0b;
+    --status-danger: #ef4444;
+    
+    /* Glows */
+    --safe-glow: rgba(16, 185, 129, 0.4);
+    --warning-glow: rgba(245, 158, 11, 0.4);
+    --danger-glow: rgba(239, 68, 68, 0.5);
+
+    /* Fonts */
+    --font-sans: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* 1. Premium Hero Section */
+.hero-section {
+    text-align: center;
+    padding: 2rem 0 1rem;
+}
+
+.glow-text {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.1));
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.system-ping {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--status-safe);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.ping-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--status-safe);
+    border-radius: 50%;
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* Main Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+}
+
+.col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* 2. Modern Live Status Card */
+.status-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-header {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.status-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.status-message {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    transition: color 0.5s ease;
+}
+
+.status-description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: opacity 0.3s ease;
+}
+
+/* Dynamic Status Card Colors */
+.status-card[data-status="safe"] {
+    border: 1px solid var(--status-safe);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+}
+.status-card[data-status="safe"] .status-message { color: var(--status-safe); text-shadow: 0 0 15px var(--safe-glow); }
+
+.status-card[data-status="warning"] {
+    border: 1px solid var(--status-warning);
+    animation: warningGlow 2s infinite alternate;
+}
+.status-card[data-status="warning"] .status-message { color: var(--status-warning); text-shadow: 0 0 15px var(--warning-glow); }
+
+.status-card[data-status="danger"] {
+    border: 1px solid var(--status-danger);
+    animation: dangerFlash 1s infinite alternate;
+}
+.status-card[data-status="danger"] .status-message { color: var(--status-danger); text-shadow: 0 0 15px var(--danger-glow); }
+.status-card[data-status="danger"] .status-icon { animation: shake 0.5s infinite; }
+
+@keyframes warningGlow {
+    from { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+    to { box-shadow: 0 0 40px rgba(245, 158, 11, 0.4); }
+}
+
+@keyframes dangerFlash {
+    from { box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); border-color: rgba(239, 68, 68, 0.5); }
+    to { box-shadow: 0 0 50px rgba(239, 68, 68, 0.6); border-color: rgba(239, 68, 68, 1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* 3. Professional Metric Cards */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.5rem;
+}
+
+.metric-item:hover {
+    transform: translateY(-5px);
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(56, 189, 248, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-info .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-info .value {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.success-text {
+    color: var(--status-safe);
+}
+
+/* 4 & 5. Visuals Row (Gauge & Chart) */
+.visuals-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.5rem;
+}
+
+.gauge-container, .chart-container, .alerts-panel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.gauge-container h3, .chart-container h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+/* Circular Gauge */
+.circular-gauge {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: auto;
+    aspect-ratio: 1;
+}
+
+.gauge-bg {
+    stroke: rgba(255,255,255,0.05);
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.gauge-fill {
+    stroke: var(--primary-blue);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease-out, stroke 0.5s ease;
+    filter: drop-shadow(0 0 8px rgba(56,189,248,0.5));
+}
+
+.gauge-text {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Live Trend Chart Canvas */
+.canvas-wrapper {
+    flex-grow: 1;
+    position: relative;
+    min-height: 200px;
+}
+
+/* 6. Alert Notification Panel */
+.alerts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.alerts-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.live-badge {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--status-danger);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.alerts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Scrollbar styling for alerts */
+.alerts-list::-webkit-scrollbar { width: 6px; }
+.alerts-list::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+.alerts-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+.alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    border-left: 4px solid var(--text-muted);
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-item.danger { border-left-color: var(--status-danger); }
+.alert-item.warning { border-left-color: var(--status-warning); }
+.alert-item.safe { border-left-color: var(--status-safe); }
+
+.alert-icon { font-size: 1.2rem; margin-top: 2px;}
+
+.alert-content { display: flex; flex-direction: column; gap: 0.2rem; width: 100%;}
+
+.alert-msg { font-weight: 600; font-size: 0.95rem; }
+.alert-time { font-size: 0.75rem; color: var(--text-muted); align-self: flex-end; font-family: var(--font-mono);}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 7. About Technology Section */
+.tech-section {
+    margin-top: 2rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.tech-card {
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tech-card i {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.tech-card h4 {
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+.tech-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* 8. Footer */
+footer {
+    margin-top: 2rem;
+}
+
+.footer-content {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.footer-content p {
+    font-size: 1.1rem;
+}
+
+.footer-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 1100px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .visuals-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .app-container { padding: 1rem; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .visuals-row { grid-template-columns: 1fr; }
+    .glow-text { font-size: 2rem; }
+    .status-message { font-size: 2rem; }
+    .circular-gauge { max-width: 150px; }
+    .gauge-text { font-size: 2rem; }
+}
